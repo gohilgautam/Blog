@@ -371,15 +371,15 @@ export default function LoginPage() {
           {/* Footer Links */}
           <div className="mt-8 text-center">
             <div className="mb-4 inline-flex items-center gap-4 text-xs text-gray-500">
-              <Link to="/privacy" className="hover:text-gray-700 transition-colors">
+              <Link to="" className="hover:text-gray-700 transition-colors">
                 Privacy Policy
               </Link>
               <span className="h-4 w-px bg-gray-300"></span>
-              <Link to="/terms" className="hover:text-gray-700 transition-colors">
+              <Link to="" className="hover:text-gray-700 transition-colors">
                 Terms of Service
               </Link>
               <span className="h-4 w-px bg-gray-300"></span>
-              <Link to="/support" className="hover:text-gray-700 transition-colors">
+              <Link to="" className="hover:text-gray-700 transition-colors">
                 Support
               </Link>
             </div>

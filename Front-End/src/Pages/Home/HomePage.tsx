@@ -4,45 +4,7 @@ import { blogService } from '../../Services/BlogService';
 import { X, Menu } from 'lucide-react';
 import toast from 'react-hot-toast';
 // import CustomLoader from '../../Components/CustomLoader';
-import {
-    MessageSquare,
-    Heart,
-    Eye,
-    BookOpen,
-    User as UserIcon,
-    PenTool,
-    TrendingUp,
-    Grid,
-    List,
-    Clock,
-    ChevronRight,
-    Search,
-    TrendingUp as TrendingUpIcon,
-    Clock as ClockIcon,
-    Share2,
-    Bookmark,
-    BarChart3,
-    Users,
-    Award,
-    Zap,
-    Sparkles,
-    ExternalLink,
-    Bell,
-    Settings,
-    Home,
-    FileText,
-    Users as UsersIcon,
-    Calendar,
-    MoreHorizontal,
-    Filter,
-    CalendarDays,
-    Mail,
-    UserCircle,
-    Feather,
-    Edit3,
-    TrendingUp as FireIcon,
-    Compass,
-    Hash
+import { MessageSquare, Heart, Eye, User as UserIcon, PenTool, TrendingUp, Grid, List, Clock, ChevronRight, Search, TrendingUp as TrendingUpIcon, Clock as ClockIcon, Share2, Bookmark, BarChart3, Users, Award,Zap,Sparkles,ExternalLink,Bell,Settings,Home,FileText,Users as UsersIcon,Calendar,MoreHorizontal, Filter, CalendarDays, Mail, UserCircle, Feather,Edit3,TrendingUp as FireIcon,Compass,Hash
 } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../redux/store';
@@ -64,7 +26,7 @@ export default function HomePage() {
     const dispatch = useDispatch();
 
     // Filtered and sorted blogs
-    const filteredBlogs = allBlogs.filter(blog => 
+    const filteredBlogs = allBlogs.filter(blog =>
         blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         blog.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
         blog.category.toLowerCase().includes(searchQuery.toLowerCase())
@@ -136,27 +98,26 @@ export default function HomePage() {
             {/* Mobile Sidebar Toggle */}
             <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="fixed left-4 top-4 z-50 rounded-lg bg-gradient-to-r from-gray-800 to-gray-900 p-2.5 text-white shadow-xl hover:shadow-2xl transition-all duration-300 lg:hidden"
+                className="fixed left-4 top-4 z-50 rounded-lg bg-gradient-to-r from-blue-800 to-teal-800 p-2.5 text-white shadow-xl hover:shadow-2xl transition-all duration-300 lg:hidden"
             >
                 {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
 
             {/* Sidebar */}
-            <aside className={`fixed inset-y-0 left-0 z-40 w-72 transform bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white shadow-2xl transition-transform duration-300 lg:static lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col ${
-                sidebarOpen ? "translate-x-0" : "-translate-x-full"
-            }`}>
+            <aside className={`fixed inset-y-0 left-0 z-40 w-72 transform bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white shadow-2xl transition-transform duration-300 lg:static lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+                }`}>
                 {/* Logo Section */}
                 <div className="flex items-center gap-3 border-b border-gray-700/50 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 shadow-lg">
                         <Feather className="h-6 w-6 text-white" />
                     </div>
                     <div>
                         <h1 className="text-xl font-bold tracking-tight">
-                            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-black">
+                            <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent font-black">
                                 INK
                             </span>
                             <span className="text-white font-light">&</span>
-                            <span className="bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent font-black">
+                            <span className="bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent font-black">
                                 INFLUENCE
                             </span>
                         </h1>
@@ -175,17 +136,15 @@ export default function HomePage() {
                                             setActiveNav(item.id);
                                             setSidebarOpen(false);
                                         }}
-                                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300 ${
-                                            activeNav === item.id 
-                                                ? 'bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 text-white shadow-lg' 
+                                        className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-300 ${activeNav === item.id
+                                                ? 'bg-gradient-to-r from-blue-600/20 to-teal-600/20 border border-blue-500/30 text-white shadow-lg'
                                                 : 'text-gray-300 hover:bg-gray-800/50 hover:text-white hover:shadow-md'
-                                        }`}
+                                            }`}
                                     >
-                                        <div className={`rounded-lg p-2 ${
-                                            activeNav === item.id 
-                                                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' 
+                                        <div className={`rounded-lg p-2 ${activeNav === item.id
+                                                ? 'bg-gradient-to-r from-blue-500 to-teal-500 text-white'
                                                 : 'bg-gray-800/50 text-gray-400'
-                                        }`}>
+                                            }`}>
                                             {item.icon}
                                         </div>
                                         {item.label}
@@ -207,8 +166,8 @@ export default function HomePage() {
                                     <span className="text-sm font-semibold text-emerald-400">{allBlogs.length}</span>
                                 </div>
                                 <div className="mt-2 w-full bg-gray-700/50 rounded-full h-1.5">
-                                    <div 
-                                        className="bg-gradient-to-r from-emerald-500 to-emerald-400 h-1.5 rounded-full" 
+                                    <div
+                                        className="bg-gradient-to-r from-emerald-500 to-emerald-400 h-1.5 rounded-full"
                                         style={{ width: `${Math.min(allBlogs.length * 5, 100)}%` }}
                                     ></div>
                                 </div>
@@ -221,8 +180,8 @@ export default function HomePage() {
                                     </span>
                                 </div>
                                 <div className="mt-2 w-full bg-gray-700/50 rounded-full h-1.5">
-                                    <div 
-                                        className="bg-gradient-to-r from-blue-500 to-blue-400 h-1.5 rounded-full" 
+                                    <div
+                                        className="bg-gradient-to-r from-blue-500 to-blue-400 h-1.5 rounded-full"
                                         style={{ width: `${Math.min(allBlogs.reduce((sum, blog) => sum + blog.likes, 0) * 0.5, 100)}%` }}
                                     ></div>
                                 </div>
@@ -234,8 +193,8 @@ export default function HomePage() {
                 {/* Create Story Button */}
                 <div className="p-4 border-t border-gray-700/50">
                     <button
-                        onClick={() => navigate('/create')}
-                        className="w-full rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl flex items-center justify-center gap-2 hover:from-purple-700 hover:to-pink-700"
+                        onClick={() => navigate('')}
+                        className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl flex items-center justify-center gap-2 hover:from-blue-700 hover:to-teal-700"
                     >
                         <PenTool className="h-5 w-5" />
                         Create Story
@@ -253,7 +212,7 @@ export default function HomePage() {
                                     className="h-12 w-12 rounded-xl object-cover border-2 border-gray-700"
                                 />
                             ) : (
-                                <div className="h-12 w-12 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center border-2 border-gray-700">
+                                <div className="h-12 w-12 rounded-xl bg-gradient-to-r from-blue-500 to-teal-500 flex items-center justify-center border-2 border-gray-700">
                                     <span className="text-white font-bold text-lg">{user?.name?.[0] || 'U'}</span>
                                 </div>
                             )}
@@ -263,7 +222,7 @@ export default function HomePage() {
                             <p className="text-sm font-medium truncate text-white">{user?.name || 'User'}</p>
                             <p className="text-xs text-gray-400 truncate">Writer • Lv. {Math.floor(allBlogs.length / 5) + 1}</p>
                         </div>
-                        <button 
+                        <button
                             onClick={() => navigate('/profile')}
                             className="rounded-xl bg-gray-800/50 p-2 hover:bg-gray-700/50 transition-colors"
                             title="Profile Settings"
@@ -313,10 +272,10 @@ export default function HomePage() {
                             <div className="flex items-center gap-3">
                                 <button className="relative rounded-xl bg-gray-100 p-2.5 hover:bg-gray-200 transition-colors group">
                                     <Bell className="h-5 w-5 text-gray-700" />
-                                    <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-gradient-to-r from-red-500 to-pink-500 ring-2 ring-white"></span>
+                                    <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-gradient-to-r from-red-500 to-orange-500 ring-2 ring-white"></span>
                                 </button>
                                 <div className="hidden lg:flex items-center gap-3 rounded-xl bg-gray-50 px-3 py-2">
-                                    <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                                    <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-blue-500 to-teal-500 flex items-center justify-center">
                                         <span className="text-white font-bold text-sm">{user?.name?.[0] || 'U'}</span>
                                     </div>
                                     <div>
@@ -341,7 +300,7 @@ export default function HomePage() {
                                 </div>
                                 <h1 className="mb-4 text-3xl font-bold lg:text-4xl">
                                     Welcome to{' '}
-                                    <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                    <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">
                                         INK & INFLUENCE
                                     </span>
                                 </h1>
@@ -351,13 +310,13 @@ export default function HomePage() {
                             </div>
                             <div className="flex flex-col gap-3 sm:flex-row">
                                 <button
-                                    onClick={() => navigate('/create')}
+                                    onClick={() => navigate('/add-blog')}
                                     className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-white to-gray-100 px-6 py-3.5 text-sm font-semibold text-gray-900 shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl"
                                 >
                                     <PenTool className="h-4 w-4" />
                                     Start Writing
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => navigate('/explore')}
                                     className="flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white/60 hover:bg-white/10"
                                 >
@@ -374,7 +333,7 @@ export default function HomePage() {
                             <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-xl border border-gray-100 p-6">
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="relative w-16 h-16">
-                                        <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-0.5">
+                                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full p-0.5">
                                             <div className="w-full h-full bg-white rounded-full p-0.5">
                                                 {user.profile_image ? (
                                                     <img
@@ -392,7 +351,7 @@ export default function HomePage() {
                                     </div>
                                     <div>
                                         <h2 className="text-lg font-bold text-gray-900">{user.name}</h2>
-                                        <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-xs font-medium">
+                                        <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 text-xs font-medium">
                                             <TrendingUp className="w-3 h-3 mr-1" />
                                             Level {Math.floor(allBlogs.length / 5) + 1}
                                         </div>
@@ -400,34 +359,13 @@ export default function HomePage() {
                                 </div>
                                 <button
                                     onClick={() => navigate('/profile')}
-                                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium py-2.5 px-4 rounded-xl hover:shadow-lg transition-all duration-300"
+                                    className="w-full bg-gradient-to-r from-blue-600 to-teal-600 text-white font-medium py-2.5 px-4 rounded-xl hover:shadow-lg transition-all duration-300"
                                 >
                                     View Full Profile
                                 </button>
                             </div>
                         </div>
                     )}
-
-                    {/* Stats Grid */}
-                    {/* <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {stats.map((stat, index) => (
-                            <div
-                                key={index}
-                                className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-lg transition-all hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl"
-                            >
-                                <div className="mb-4 flex items-center justify-between">
-                                    <div className={`rounded-xl bg-gradient-to-r ${stat.color} p-3 text-white`}>
-                                        {stat.icon}
-                                    </div>
-                                    <span className="text-xs font-semibold text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
-                                        +12%
-                                    </span>
-                                </div>
-                                <h3 className="mb-1 text-3xl font-bold text-gray-900">{stat.value}</h3>
-                                <p className="text-sm text-gray-600">{stat.label}</p>
-                            </div>
-                        ))}
-                    </div> */}
 
                     {/* Controls Bar */}
                     <div className="mb-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -490,7 +428,7 @@ export default function HomePage() {
                             {!searchQuery && (
                                 <button
                                     onClick={() => navigate('/create')}
-                                    className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium rounded-xl hover:shadow-lg transition-all duration-300"
+                                    className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-medium rounded-xl hover:shadow-lg transition-all duration-300"
                                 >
                                     <PenTool className="w-5 h-5 mr-2" />
                                     Create Your First Story
@@ -532,7 +470,7 @@ export default function HomePage() {
 
                                         {/* Content */}
                                         <div className="p-5">
-                                            <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-purple-600 transition-colors">
+                                            <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
                                                 {blog.title}
                                             </h3>
                                             <p className="text-gray-600 text-sm mb-4 line-clamp-2">
@@ -551,7 +489,7 @@ export default function HomePage() {
                                                         <span className="text-sm font-medium">{blog.comment.length}</span>
                                                     </div>
                                                 </div>
-                                                <button className="text-purple-600 hover:text-purple-700 text-sm font-medium flex items-center gap-1">
+                                                <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1">
                                                     Read
                                                     <ExternalLink className="w-4 h-4" />
                                                 </button>
@@ -564,7 +502,7 @@ export default function HomePage() {
                             {/* Featured Blog Card (First blog) */}
                             {sortedBlogs.length > 0 && (
                                 <div className="mt-8">
-                                    <div className="bg-gradient-to-r from-purple-900 to-pink-800 rounded-2xl overflow-hidden shadow-2xl">
+                                    <div className="bg-gradient-to-r from-blue-900 to-teal-800 rounded-2xl overflow-hidden shadow-2xl">
                                         <div className="md:flex">
                                             <div className="md:w-2/5 relative">
                                                 <img
@@ -573,7 +511,7 @@ export default function HomePage() {
                                                     className="w-full h-64 md:h-full object-cover"
                                                 />
                                                 <div className="absolute top-4 left-4">
-                                                    <span className="px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-semibold rounded-full flex items-center gap-1">
+                                                    <span className="px-3 py-1 bg-gradient-to-r from-blue-500 to-teal-500 text-white text-xs font-semibold rounded-full flex items-center gap-1">
                                                         <TrendingUpIcon className="w-3 h-3" />
                                                         Featured
                                                     </span>
@@ -637,7 +575,7 @@ export default function HomePage() {
                                     <div className="sm:w-2/3 flex flex-col justify-between py-1">
                                         <div>
                                             <div className="flex items-center gap-2 mb-2">
-                                                <span className="inline-flex items-center px-3 py-1 bg-purple-50 text-purple-600 text-xs font-medium rounded-full">
+                                                <span className="inline-flex items-center px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full">
                                                     {blog.category}
                                                 </span>
                                                 <span className="text-gray-400 text-sm flex items-center gap-1">
@@ -645,7 +583,7 @@ export default function HomePage() {
                                                     {blog.create_at}
                                                 </span>
                                             </div>
-                                            <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
+                                            <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                                                 {blog.title}
                                             </h3>
                                             <p className="text-gray-600 text-sm mb-3 line-clamp-2">
@@ -676,7 +614,7 @@ export default function HomePage() {
                                                 <button className="p-2 rounded-lg hover:bg-gray-100">
                                                     <Share2 className="w-4 h-4 text-gray-400" />
                                                 </button>
-                                                <button className="text-purple-600 hover:text-purple-700 text-sm font-medium flex items-center gap-1">
+                                                <button className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1">
                                                     Read
                                                     <ChevronRight className="w-4 h-4" />
                                                 </button>
@@ -694,7 +632,7 @@ export default function HomePage() {
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col md:flex-row justify-between items-center">
                             <div className="flex items-center gap-3 mb-4 md:mb-0">
-                                <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center">
+                                <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-blue-500 to-teal-600 flex items-center justify-center">
                                     <Feather className="w-4 h-4 text-white" />
                                 </div>
                                 <div>
@@ -705,10 +643,10 @@ export default function HomePage() {
                                 </div>
                             </div>
                             <div className="flex items-center gap-6 text-sm text-gray-500">
-                                <span className="hover:text-purple-600 cursor-pointer transition-colors">Privacy Policy</span>
-                                <span className="hover:text-purple-600 cursor-pointer transition-colors">Terms</span>
-                                <span className="hover:text-purple-600 cursor-pointer transition-colors">Contact</span>
-                                <span className="hover:text-purple-600 cursor-pointer transition-colors">About</span>
+                                <span className="hover:text-blue-600 cursor-pointer transition-colors">Privacy Policy</span>
+                                <span className="hover:text-blue-600 cursor-pointer transition-colors">Terms</span>
+                                <span className="hover:text-blue-600 cursor-pointer transition-colors">Contact</span>
+                                <span className="hover:text-blue-600 cursor-pointer transition-colors">About</span>
                             </div>
                         </div>
                     </div>
